@@ -14,7 +14,7 @@ const plans = [
     period: "para sempre",
     description: "Comece a melhorar agora mesmo",
     icon: Zap,
-    color: "border-border",
+    color: "border-[var(--border-color)]",
     buttonClass: "btn-secondary",
     buttonText: "Começar Grátis",
     href: "/register",
@@ -37,7 +37,7 @@ const plans = [
     period: "/mês",
     description: "Para quem quer subir de elo sério",
     icon: Sparkles,
-    color: "border-gold/50",
+    color: "border-red",
     popular: true,
     buttonClass: "btn-primary",
     buttonText: "Assinar Pro",
@@ -60,31 +60,30 @@ const plans = [
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="relative py-16 sm:py-24 px-4 sm:px-6">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-gold/[0.02] to-transparent pointer-events-none" />
+    <section id="pricing" className="relative py-16 sm:py-24 px-4 sm:px-6 w-full">
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-red/[0.02] to-transparent pointer-events-none" />
 
-      <div className="max-w-4xl mx-auto relative">
+      <div className="max-w-4xl mx-auto relative w-full">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-10 sm:mb-16"
+          className="text-center mb-12 lg:mb-16"
         >
-          <span className="text-[10px] sm:text-xs font-semibold tracking-widest text-gold uppercase mb-3 sm:mb-4 block">
+          <span className="text-[10px] sm:text-xs font-bold tracking-[0.2em] text-red-light uppercase mb-4 block">
             Planos
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-black mb-3 sm:mb-4">
-            Escolha seu{" "}
-            <span className="gradient-text">plano de treino</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mt-2 mb-4 tracking-tight uppercase leading-tight">
+            ESCOLHA SEU <span className="text-red">ARSENAL</span>
           </h2>
-          <p className="text-xs sm:text-sm text-text-secondary max-w-xl mx-auto">
+          <p className="text-sm sm:text-base text-text-secondary max-w-xl mx-auto font-medium">
             Sempre com tier gratuito. Sem compromisso, cancele quando quiser.
           </p>
         </motion.div>
 
         {/* Plans grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 max-w-3xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto items-stretch">
           {plans.map((plan, index) => (
             <motion.div
               key={index}
@@ -92,30 +91,30 @@ export default function Pricing() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.15, duration: 0.5 }}
-              className={`relative glass-card p-5 sm:p-7 flex flex-col border ${plan.color} ${
-                plan.popular ? "glow-gold" : ""
+              className={`relative bg-card p-6 sm:p-8 flex flex-col border ${plan.color} ${
+                plan.popular ? "shadow-[0_0_30px_rgba(255,70,85,0.15)] mt-4 md:mt-0" : ""
               }`}
             >
               {/* Popular badge */}
               {plan.popular && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-gradient-to-r from-gold to-gold-dark rounded-full text-[10px] font-bold tracking-wider uppercase text-[var(--bg-primary)]">
-                  Mais Popular
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-red text-white text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase">
+                  Obrigatório para Ranked
                 </div>
               )}
 
               {/* Icon */}
-              <plan.icon className="w-5 h-5 sm:w-6 sm:h-6 text-gold mb-3 sm:mb-4" />
+              <plan.icon className={`w-6 h-6 sm:w-8 sm:h-8 mb-4 sm:mb-6 ${plan.popular ? 'text-red' : 'text-zinc-500'}`} />
 
               {/* Plan name */}
-              <h3 className="text-lg sm:text-xl font-bold mb-1">{plan.name}</h3>
-              <p className="text-xs sm:text-sm text-text-muted mb-3 sm:mb-4">
+              <h3 className="text-xl sm:text-2xl font-black uppercase tracking-wide mb-2">{plan.name}</h3>
+              <p className="text-sm text-text-secondary font-medium mb-4 sm:mb-6">
                 {plan.description}
               </p>
 
               {/* Price */}
-              <div className="flex items-baseline gap-1 mb-5 sm:mb-6">
-                <span className="text-3xl sm:text-4xl font-black">{plan.price}</span>
-                <span className="text-xs sm:text-sm text-text-muted">{plan.period}</span>
+              <div className="flex items-baseline gap-1 mb-6 sm:mb-8">
+                <span className="text-4xl sm:text-5xl font-black">{plan.price}</span>
+                <span className="text-sm text-text-secondary font-medium">{plan.period}</span>
               </div>
 
               {/* Features */}

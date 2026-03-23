@@ -9,12 +9,12 @@ export default function Footer() {
           {/* Brand */}
           <div className="col-span-2">
             <Link href="/" className="flex items-center gap-2 mb-4">
-              <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-gold to-purple flex items-center justify-center">
-                <Zap className="w-3.5 h-3.5 text-[var(--bg-primary)]" />
+              <div className="w-7 h-7 bg-card border border-[var(--border-color)] flex items-center justify-center shadow-[0_0_10px_rgba(255,70,85,0.1)]">
+                <Zap className="w-3.5 h-3.5 text-red-light" />
               </div>
-              <span className="text-base font-bold">
-                <span className="gradient-text">LoL Coach</span>{" "}
-                <span className="text-text-secondary text-xs font-medium">AI</span>
+              <span className="text-base font-black tracking-tight uppercase">
+                <span className="text-white">LoL Coach</span>{" "}
+                <span className="text-red">AI</span>
               </span>
             </Link>
             <p className="text-xs text-text-muted leading-relaxed max-w-md">
@@ -37,7 +37,7 @@ export default function Footer() {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="text-[11px] sm:text-xs text-text-muted hover:text-gold transition-colors"
+                    className="text-[11px] sm:text-xs text-text-muted hover:text-red transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -53,7 +53,7 @@ export default function Footer() {
                 <li key={item}>
                   <a
                     href="#"
-                    className="text-[11px] sm:text-xs text-text-muted hover:text-gold transition-colors"
+                    className="text-[11px] sm:text-xs text-text-muted hover:text-red transition-colors"
                   >
                     {item}
                   </a>

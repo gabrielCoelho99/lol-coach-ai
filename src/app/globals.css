@@ -1,28 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #0a0e1a;
-  --bg-secondary: #111827;
-  --bg-card: #1a1f35;
-  --bg-card-hover: #232940;
-  --bg-glass: rgba(26, 31, 53, 0.7);
-  --border-color: rgba(255, 255, 255, 0.06);
-  --border-glow: rgba(200, 170, 110, 0.2);
+  --bg-primary: #050505;
+  --bg-secondary: #0a0a0c;
+  --bg-card: #0f0f13;
+  --bg-card-hover: #18181d;
+  --bg-glass: rgba(10, 10, 12, 0.6);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(255, 70, 85, 0.3);
 
-  --text-primary: #f0f0f5;
-  --text-secondary: #9ca3af;
-  --text-muted: #6b7280;
+  --text-primary: #fcfcfc;
+  --text-secondary: #a1a1aa;
+  --text-muted: #52525b;
 
-  --gold: #c8a96e;
-  --gold-light: #e8d5a3;
+  --gold: #c8aa6e;
+  --gold-light: #f0e6d2;
   --gold-dark: #a08040;
-  --purple: #7c3aed;
-  --purple-light: #a78bfa;
-  --purple-dark: #5b21b6;
+  
+  --red: #ff4655;
+  --red-light: #ff7682;
+  --red-dark: #cc3844;
+  
   --blue: #3b82f6;
   --blue-light: #60a5fa;
   --green: #22c55e;
-  --red: #ef4444;
   --orange: #f59e0b;
 
   --font-sans: var(--font-geist-sans);
@@ -35,13 +36,12 @@
   --color-gold: var(--gold);
   --color-gold-light: var(--gold-light);
   --color-gold-dark: var(--gold-dark);
-  --color-purple: var(--purple);
-  --color-purple-light: var(--purple-light);
-  --color-purple-dark: var(--purple-dark);
+  --color-red: var(--red);
+  --color-red-light: var(--red-light);
+  --color-red-dark: var(--red-dark);
   --color-blue: var(--blue);
   --color-blue-light: var(--blue-light);
   --color-green: var(--green);
-  --color-red: var(--red);
   --color-orange: var(--orange);
   --color-card: var(--bg-card);
   --color-card-hover: var(--bg-card-hover);
@@ -75,25 +75,25 @@ body {
 
 /* Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 4px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg-primary);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--gold-dark);
-  border-radius: 3px;
+  background: var(--border-color);
+  border-radius: 0px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--gold);
+  background: var(--red);
 }
 
 /* Glass card utility */
 .glass-card {
   background: var(--bg-glass);
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: 2px;
 }
 
 .glass-card:hover {
@@ -102,7 +102,13 @@ body {
 
 /* Gradient text utility */
 .gradient-text {
-  background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--purple-light));
+  background: linear-gradient(135deg, var(--red-light), var(--red));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-gold {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -113,40 +119,58 @@ body {
   box-shadow: 0 0 20px rgba(200, 170, 110, 0.15), 0 0 40px rgba(200, 170, 110, 0.05);
 }
 
-.glow-purple {
-  box-shadow: 0 0 20px rgba(124, 58, 237, 0.15), 0 0 40px rgba(124, 58, 237, 0.05);
+.glow-red {
+  box-shadow: 0 0 20px rgba(255, 70, 85, 0.15), 0 0 40px rgba(255, 70, 85, 0.05);
 }
 
 /* Button base */
 .btn-primary {
-  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-  color: #0a0e1a;
+  background: var(--red);
+  color: #fff;
   font-weight: 700;
-  padding: 12px 32px;
-  border-radius: 12px;
+  padding: 14px 32px;
+  border-radius: 2px;
   border: none;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: all 0.5s ease;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
 }
 
 .btn-primary:hover {
+  background: var(--red-light);
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(200, 170, 110, 0.3);
+  box-shadow: 0 8px 25px rgba(255, 70, 85, 0.3);
 }
 
 .btn-secondary {
   background: transparent;
   color: var(--text-primary);
   font-weight: 600;
-  padding: 12px 32px;
-  border-radius: 12px;
+  padding: 14px 32px;
+  border-radius: 2px;
   border: 1px solid var(--border-color);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -162,7 +186,7 @@ body {
 /* Animated background grid */
 .bg-grid {
   background-image:
-    linear-gradient(rgba(200, 170, 110, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(200, 170, 110, 0.03) 1px, transparent 1px);
-  background-size: 60px 60px;
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 64px 64px;
 }

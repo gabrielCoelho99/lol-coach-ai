@@ -10,8 +10,8 @@ const steps = [
     title: "Conecte sua Conta",
     description:
       "Insira seu Riot ID e Tag. Puxamos seus dados direto da API oficial — sem instalar nada.",
-    color: "text-blue",
-    bg: "bg-blue/10 border-blue/20",
+    color: "text-zinc-400",
+    bg: "bg-card border-border",
   },
   {
     number: "02",
@@ -19,8 +19,8 @@ const steps = [
     title: "IA Analisa suas Partidas",
     description:
       "Nossa IA examina CS, vision, builds, mortes, objetivos e gera um relatório detalhado com explicações.",
-    color: "text-purple-light",
-    bg: "bg-purple/10 border-purple/20",
+    color: "text-red-light",
+    bg: "bg-card border-border",
   },
   {
     number: "03",
@@ -29,39 +29,38 @@ const steps = [
     description:
       "Siga o plano personalizado, complete desafios e acompanhe sua evolução semana a semana.",
     color: "text-gold",
-    bg: "bg-gold/10 border-gold/20",
+    bg: "bg-card border-border",
   },
 ];
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="relative py-16 sm:py-24 px-4 sm:px-6">
-      <div className="max-w-5xl mx-auto">
+    <section id="how-it-works" className="relative py-16 sm:py-24 px-4 sm:px-6 w-full">
+      <div className="max-w-5xl mx-auto w-full">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-10 sm:mb-16"
+          className="text-center mb-12 lg:mb-16"
         >
-          <span className="text-[10px] sm:text-xs font-semibold tracking-widest text-gold uppercase mb-3 sm:mb-4 block">
-            Como Funciona
+          <span className="text-[10px] sm:text-xs font-bold tracking-[0.2em] text-red-light uppercase mb-4 block">
+            Protocolo de Treino
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-black mb-3 sm:mb-4">
-            3 passos para{" "}
-            <span className="gradient-text">jogar melhor</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mt-2 mb-4 tracking-tight uppercase leading-tight">
+            3 PASSOS PARA O <span className="text-red">HIGH ELO</span>
           </h2>
-          <p className="text-sm sm:text-base text-text-secondary max-w-xl mx-auto">
-            Sem downloads, sem riscos. Tudo direto no navegador.
+          <p className="text-sm sm:text-base text-text-secondary max-w-xl mx-auto font-medium">
+            Sem downloads, sem riscos. Tudo direto no navegador via API Riot.
           </p>
         </motion.div>
 
         {/* Steps — Mobile: Cards | Desktop: Timeline */}
         <div className="space-y-4 sm:space-y-0 sm:relative">
           {/* Connection line (desktop only) */}
-          <div className="hidden sm:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-border via-gold/30 to-border" />
+          <div className="hidden sm:block absolute left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-transparent via-red/20 to-transparent" />
 
-          <div className="sm:space-y-24">
+          <div className="sm:space-y-16">
             {steps.map((step, index) => (
               <motion.div
                 key={index}
@@ -72,19 +71,19 @@ export default function HowItWorks() {
               >
                 {/* Mobile Card */}
                 <div className="sm:hidden">
-                  <div className={`glass-card p-5 border ${step.bg}`}>
+                  <div className={`p-6 border border-[var(--border-color)] bg-card`}>
                     <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-card border border-border-glow flex items-center justify-center flex-shrink-0 glow-gold">
+                      <div className="w-12 h-12 bg-zinc-900 border border-[var(--border-color)] flex items-center justify-center flex-shrink-0">
                         <step.icon className={`w-5 h-5 ${step.color}`} />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <span className={`text-3xl font-black ${step.color} opacity-20 leading-none`}>
-                          {step.number}
+                        <span className={`text-[10px] font-bold tracking-widest ${step.color} opacity-50 mb-2 block`}>
+                          PASSO {step.number}
                         </span>
-                        <h3 className="text-lg font-bold mt-1 mb-1.5">
+                        <h3 className="text-lg font-black uppercase tracking-wide mb-2">
                           {step.title}
                         </h3>
-                        <p className="text-xs text-text-secondary leading-relaxed">
+                        <p className="text-sm text-text-secondary leading-relaxed font-medium">
                           {step.description}
                         </p>
                       </div>
@@ -94,23 +93,23 @@ export default function HowItWorks() {
 
                 {/* Desktop Timeline */}
                 <div
-                  className={`hidden sm:flex items-center gap-8 ${
+                  className={`hidden sm:flex items-center gap-12 ${
                     index % 2 !== 0 ? "flex-row-reverse" : ""
                   }`}
                 >
                   <div className={`flex-1 ${index % 2 !== 0 ? "text-right" : ""}`}>
-                    <span className={`text-5xl font-black ${step.color} opacity-20`}>
-                      {step.number}
+                    <span className={`text-xs font-bold tracking-[0.2em] ${step.color} opacity-50 block mb-3`}>
+                      PASSO {step.number}
                     </span>
-                    <h3 className="text-2xl font-bold mt-2 mb-3">
+                    <h3 className="text-2xl font-black uppercase tracking-tight mb-2 sm:mb-3">
                       {step.title}
                     </h3>
-                    <p className="text-text-secondary leading-relaxed">
+                    <p className="text-base text-text-secondary leading-relaxed font-medium">
                       {step.description}
                     </p>
                   </div>
                   <div className="relative z-10 flex-shrink-0">
-                    <div className="w-16 h-16 rounded-2xl bg-card border border-border-glow flex items-center justify-center glow-gold">
+                    <div className="w-16 h-16 bg-card border border-[var(--border-color)] group-hover:border-red-light transition-colors flex items-center justify-center shadow-[0_0_15px_rgba(255,70,85,0.1)]">
                       <step.icon className={`w-7 h-7 ${step.color}`} />
                     </div>
                   </div>
