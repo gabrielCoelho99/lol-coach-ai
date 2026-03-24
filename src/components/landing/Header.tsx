@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Zap, LogIn, UserPlus } from "lucide-react";
+import { Menu, X, Zap, LogIn, UserPlus, ChevronRight } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 
 const navLinks = [
@@ -15,7 +15,7 @@ const navLinks = [
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { user, profile, loading } = useAuth();
+  const { user, loading } = useAuth();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -46,13 +46,15 @@ export default function Header() {
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-text-secondary hover:text-gold transition-colors"
+              className={`text-sm font-bold uppercase tracking-wider transition-colors ${
+                link.href === "/champions" ? "text-gold hover:text-red" : "text-text-secondary hover:text-red"
+              }`}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -73,7 +75,7 @@ export default function Header() {
           ) : (
             <>
               <Link
-                href="/login"
+                href="/dashboard"
                 className="text-sm font-medium text-text-secondary hover:text-foreground transition-colors flex items-center gap-1.5"
               >
                 <LogIn className="w-4 h-4" /> Entrar
@@ -106,14 +108,17 @@ export default function Header() {
           >
             <nav className="flex flex-col p-6 gap-4">
               {navLinks.map((link) => (
-                <a
+                <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className="text-sm font-medium text-text-secondary hover:text-gold transition-colors"
+                  className={`flex justify-between items-center text-lg font-bold uppercase tracking-wider border-b border-border pb-4 transition-colors ${
+                    link.href === "/champions" ? "text-gold" : "text-white"
+                  }`}
                 >
                   {link.label}
-                </a>
+                  <ChevronRight className="w-5 h-5 text-red" />
+                </Link>
               ))}
               <div className="flex flex-col gap-3 pt-4 border-t border-border">
                 {!loading && user ? (
@@ -136,7 +141,7 @@ export default function Header() {
                 ) : (
                   <>
                     <Link
-                      href="/login"
+                      href="/dashboard"
                       className="text-sm font-medium text-text-secondary text-center"
                       onClick={() => setMenuOpen(false)}
                     >

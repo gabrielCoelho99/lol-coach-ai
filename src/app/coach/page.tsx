@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import Link from "next/link";
+import { useAuth } from "@/contexts/AuthContext";
 
 interface ChatMessage {
   role: "user" | "assistant";
@@ -147,6 +148,8 @@ export default function CoachPage() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const { primaryAccount } = useAuth();
+
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
@@ -155,14 +158,16 @@ export default function CoachPage() {
     scrollToBottom();
   }, [messages]);
 
-  const loadPlayerContext = async () => {
-    if (!riotIdInput.includes("#")) return;
+  const loadPlayerContext = async (gName?: string, tLine?: string) => {
+    const gn = gName || (riotIdInput.includes("#") ? riotIdInput.split("#")[0] : "");
+    const tl = tLine || (riotIdInput.includes("#") ? riotIdInput.split("#")[1] : "");
+    
+    if (!gn || !tl) return;
+    
     setLoadingContext(true);
-
-    const [gameName, tagLine] = riotIdInput.split("#");
     try {
       const res = await fetch(
-        `/api/summoner?gameName=${encodeURIComponent(gameName)}&tagLine=${encodeURIComponent(tagLine)}&region=BR1`
+        `/api/summoner?gameName=${encodeURIComponent(gn)}&tagLine=${encodeURIComponent(tl)}&region=BR1`
       );
       const data = await res.json();
 
@@ -196,6 +201,13 @@ export default function CoachPage() {
       setLoadingContext(false);
     }
   };
+
+  useEffect(() => {
+    if (primaryAccount && !playerContext && !loadingContext) {
+      loadPlayerContext(primaryAccount.game_name, primaryAccount.tag_line);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [primaryAccount]);
 
   const buildContextString = () => {
     if (!playerContext) return "";
@@ -272,12 +284,12 @@ Winrate recente: ${playerContext.recentWinrate !== null ? `${playerContext.recen
       <header className="border-b border-border bg-secondary/30 backdrop-blur-xl sticky top-0 z-50 flex-shrink-0">
         <div className="max-w-4xl mx-auto px-6 h-14 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-gold to-purple flex items-center justify-center">
-              <Zap className="w-3.5 h-3.5 text-[var(--bg-primary)]" />
+            <div className="w-7 h-7 rounded-sm bg-red flex items-center justify-center">
+              <Zap className="w-3.5 h-3.5 text-white" />
             </div>
-            <span className="text-sm font-bold">
-              <span className="gradient-text">LoL Coach</span>{" "}
-              <span className="text-text-secondary text-xs">AI</span>
+            <span className="text-sm font-bold uppercase tracking-wider">
+              <span className="text-foreground">LoL Coach</span>{" "}
+              <span className="text-red">AI</span>
             </span>
           </Link>
 
@@ -340,9 +352,9 @@ Winrate recente: ${playerContext.recentWinrate !== null ? `${playerContext.recen
                     className="flex-1 px-3 py-2 bg-card border border-border rounded-lg text-xs text-foreground placeholder:text-text-muted focus:outline-none focus:border-gold/50"
                   />
                   <button
-                    onClick={loadPlayerContext}
+                    onClick={() => loadPlayerContext()}
                     disabled={loadingContext || !riotIdInput.includes("#")}
-                    className="btn-primary !py-2 !px-4 text-xs disabled:opacity-30"
+                    className="btn-primary !py-2 !px-4 text-xs disabled:opacity-30 rounded-sm"
                   >
                     {loadingContext ? (
                       <Loader2 className="w-3 h-3 animate-spin" />
@@ -371,11 +383,11 @@ Winrate recente: ${playerContext.recentWinrate !== null ? `${playerContext.recen
               animate={{ opacity: 1, y: 0 }}
               className="flex flex-col items-center justify-center py-12"
             >
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold to-purple flex items-center justify-center mb-6">
-                <MessageCircle className="w-8 h-8 text-[var(--bg-primary)]" />
+              <div className="w-16 h-16 rounded-sm bg-red flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(255,70,85,0.2)]">
+                <MessageCircle className="w-8 h-8 text-white" />
               </div>
-              <h2 className="text-2xl font-black mb-2">
-                Coach <span className="gradient-text">IA</span>
+              <h2 className="text-2xl font-black mb-2 uppercase tracking-wide">
+                Coach <span className="text-red">IA</span>
               </h2>
               <p className="text-sm text-text-secondary text-center max-w-md mb-2">
                 Seu treinador pessoal de League of Legends. Pergunte sobre
@@ -396,12 +408,12 @@ Winrate recente: ${playerContext.recentWinrate !== null ? `${playerContext.recen
               )}
 
               {/* Suggestions */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-2 w-full max-w-2xl">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-2 w-full max-w-2xl mt-4">
                 {SUGGESTIONS.map((suggestion, i) => (
                   <button
                     key={i}
                     onClick={() => sendMessage(suggestion)}
-                    className="p-3 bg-card border border-border rounded-xl text-xs text-text-secondary hover:border-gold/30 hover:text-gold transition-all text-left"
+                    className="p-3 bg-card border border-border rounded-sm text-xs text-text-secondary hover:border-red hover:text-red transition-all text-left"
                   >
                     {suggestion}
                   </button>
@@ -424,14 +436,14 @@ Winrate recente: ${playerContext.recentWinrate !== null ? `${playerContext.recen
                   }`}
                 >
                   {msg.role === "assistant" && (
-                    <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-gold to-purple flex items-center justify-center flex-shrink-0 mt-1">
-                      <Bot className="w-4 h-4 text-[var(--bg-primary)]" />
+                    <div className="w-8 h-8 rounded-sm bg-red flex items-center justify-center flex-shrink-0 mt-1">
+                      <Bot className="w-4 h-4 text-white" />
                     </div>
                   )}
                   <div
-                    className={`max-w-[80%] p-4 rounded-2xl text-sm leading-relaxed ${
+                    className={`max-w-[80%] p-4 rounded-sm text-sm leading-relaxed ${
                       msg.role === "user"
-                        ? "bg-gold/10 border border-gold/20 text-foreground"
+                        ? "bg-red/10 border border-red/20 text-foreground"
                         : "bg-card border border-border text-text-secondary"
                     }`}
                   >
@@ -440,7 +452,7 @@ Winrate recente: ${playerContext.recentWinrate !== null ? `${playerContext.recen
                       : msg.content}
                   </div>
                   {msg.role === "user" && (
-                    <div className="w-8 h-8 rounded-lg bg-card border border-border flex items-center justify-center flex-shrink-0 mt-1">
+                    <div className="w-8 h-8 rounded-sm bg-card border border-border flex items-center justify-center flex-shrink-0 mt-1">
                       <User className="w-4 h-4 text-text-muted" />
                     </div>
                   )}
@@ -455,18 +467,18 @@ Winrate recente: ${playerContext.recentWinrate !== null ? `${playerContext.recen
                 animate={{ opacity: 1 }}
                 className="flex gap-3 items-start"
               >
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-gold to-purple flex items-center justify-center flex-shrink-0">
-                  <Bot className="w-4 h-4 text-[var(--bg-primary)]" />
+                <div className="w-8 h-8 rounded-sm bg-red flex items-center justify-center flex-shrink-0">
+                  <Bot className="w-4 h-4 text-white" />
                 </div>
-                <div className="bg-card border border-border p-4 rounded-2xl">
+                <div className="bg-card border border-border p-4 rounded-sm">
                   <div className="flex gap-1.5">
-                    <span className="w-2 h-2 bg-gold/50 rounded-full animate-bounce" />
+                    <span className="w-2 h-2 bg-red/50 rounded-full animate-bounce" />
                     <span
-                      className="w-2 h-2 bg-gold/50 rounded-full animate-bounce"
+                      className="w-2 h-2 bg-red/50 rounded-full animate-bounce"
                       style={{ animationDelay: "0.1s" }}
                     />
                     <span
-                      className="w-2 h-2 bg-gold/50 rounded-full animate-bounce"
+                      className="w-2 h-2 bg-red/50 rounded-full animate-bounce"
                       style={{ animationDelay: "0.2s" }}
                     />
                   </div>
@@ -495,12 +507,12 @@ Winrate recente: ${playerContext.recentWinrate !== null ? `${playerContext.recen
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
               disabled={loading}
-              className="flex-1 px-4 py-3 bg-card border border-border rounded-xl text-sm text-foreground placeholder:text-text-muted focus:outline-none focus:border-gold/50 transition-colors disabled:opacity-50"
+              className="flex-1 px-4 py-3 bg-card border border-border rounded-sm text-sm text-foreground placeholder:text-text-muted focus:outline-none focus:border-red/50 transition-colors disabled:opacity-50"
             />
             <button
               onClick={() => sendMessage()}
               disabled={loading || !input.trim()}
-              className="btn-primary !py-3 !px-5 disabled:opacity-30 disabled:cursor-not-allowed"
+              className="btn-primary !py-3 !px-5 disabled:opacity-30 disabled:cursor-not-allowed rounded-sm"
             >
               {loading ? (
                 <Loader2 className="w-4 h-4 animate-spin" />

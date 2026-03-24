@@ -75,8 +75,8 @@ export default function PlanoDeSubidaPage() {
       <header className="sticky top-0 z-40 bg-[var(--bg-primary)]/80 backdrop-blur-xl border-b border-border">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <Zap className="w-5 h-5 text-gold" />
-            <span className="font-bold text-sm">LoL Coach AI</span>
+            <Zap className="w-5 h-5 text-red" />
+            <span className="font-bold text-sm uppercase tracking-wider">LoL Coach AI</span>
           </Link>
           <Link href="/dashboard" className="text-xs text-text-secondary hover:text-foreground flex items-center gap-1">
             <ArrowLeft className="w-3 h-3" /> Dashboard
@@ -89,15 +89,15 @@ export default function PlanoDeSubidaPage() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="glass-card p-5 sm:p-6 border-gold/20 glow-gold relative overflow-hidden"
+          className="glass-card p-5 sm:p-6 border-red/20 relative overflow-hidden rounded-sm"
         >
-          <div className="absolute top-0 right-0 w-40 h-40 bg-gold/5 rounded-full blur-[60px]" />
+          <div className="absolute top-0 right-0 w-40 h-40 bg-red/5 rounded-full blur-[60px]" />
           <div className="relative">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
-                <h1 className="text-xl sm:text-2xl font-black flex items-center gap-2">
-                  <TrendingUp className="w-6 h-6 text-gold" />
-                  <span className="gradient-text">Plano de Subida</span>
+                <h1 className="text-xl sm:text-2xl font-black flex items-center gap-2 uppercase tracking-wider">
+                  <TrendingUp className="w-6 h-6 text-red" />
+                  <span className="text-white">Plano de <span className="text-red">Subida</span></span>
                 </h1>
                 <p className="text-xs sm:text-sm text-text-muted mt-1">
                   Seu caminho personalizado para subir de elo
@@ -107,8 +107,8 @@ export default function PlanoDeSubidaPage() {
               {/* XP Bar */}
               <div className="flex-shrink-0 sm:text-right">
                 <div className="flex items-center gap-2 mb-1">
-                  <Crown className="w-4 h-4 text-gold" />
-                  <span className="text-sm font-bold">{COACH_LEVEL.title}</span>
+                  <Crown className="w-4 h-4 text-red" />
+                  <span className="text-sm font-black uppercase tracking-wider">{COACH_LEVEL.title}</span>
                   <span className="text-xs text-text-muted">Nv. {COACH_LEVEL.current}</span>
                 </div>
                 <div className="w-48 sm:w-56 h-2.5 bg-card rounded-full overflow-hidden border border-border">
@@ -116,8 +116,10 @@ export default function PlanoDeSubidaPage() {
                     initial={{ width: 0 }}
                     animate={{ width: `${Math.min(xpProgress, 100)}%` }}
                     transition={{ duration: 1, ease: "easeOut" }}
-                    className="h-full bg-gradient-to-r from-gold to-gold-light rounded-full"
-                  />
+                    className="h-full bg-gradient-to-r from-red to-red/70 rounded-none relative overflow-hidden"
+                  >
+                    <div className="absolute inset-0 bg-white/20 z-10" style={{ backgroundImage: 'linear-gradient(45deg, transparent 25%, rgba(255,255,255,.15) 25%, rgba(255,255,255,.15) 50%, transparent 50%, transparent 75%, rgba(255,255,255,.15) 75%, rgba(255,255,255,.15) 100%)', backgroundSize: '1rem 1rem' }} />
+                  </motion.div>
                 </div>
                 <p className="text-[10px] text-text-muted mt-0.5">
                   {COACH_LEVEL.xpCurrent + totalXp}/{COACH_LEVEL.xpNext} XP → {COACH_LEVEL.nextTitle}
@@ -131,9 +133,9 @@ export default function PlanoDeSubidaPage() {
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-gold/5 border border-gold/20 rounded-xl p-4 flex items-center gap-3"
+            className="bg-red/5 border border-red/20 rounded-sm p-4 flex items-center gap-3"
           >
-            <Lock className="w-5 h-5 text-gold flex-shrink-0" />
+            <Lock className="w-5 h-5 text-red flex-shrink-0" />
             <div className="flex-1">
               <p className="text-sm font-bold">Feature exclusiva do plano Pro</p>
               <p className="text-[10px] text-text-muted">Abaixo é uma demonstração. Assine Pro para dados reais das suas partidas.</p>
@@ -154,10 +156,10 @@ export default function PlanoDeSubidaPage() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition-all whitespace-nowrap flex-shrink-0 ${
+              className={`flex items-center gap-1.5 px-4 py-2 rounded-sm text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap flex-shrink-0 ${
                 activeTab === tab.id
-                  ? "bg-gold/20 text-gold border border-gold/30"
-                  : "bg-card border border-border text-text-secondary hover:text-foreground"
+                  ? "bg-red/20 text-red border border-red/50"
+                  : "bg-card border border-border text-text-secondary hover:text-foreground hover:border-red/30"
               }`}
             >
               <tab.icon className="w-3.5 h-3.5" /> {tab.label}
@@ -177,17 +179,17 @@ export default function PlanoDeSubidaPage() {
             >
               {/* Stats */}
               <div className="grid grid-cols-3 gap-3">
-                <div className="glass-card p-3 text-center">
-                  <p className="text-lg sm:text-xl font-black text-gold">{completedCount}/{missions.length}</p>
-                  <p className="text-[10px] text-text-muted">Completas</p>
+                <div className="glass-card p-3 text-center rounded-sm">
+                  <p className="text-lg sm:text-xl font-black text-red">{completedCount}/{missions.length}</p>
+                  <p className="text-[10px] text-text-muted font-bold uppercase tracking-wider mt-1">Completas</p>
                 </div>
-                <div className="glass-card p-3 text-center">
-                  <p className="text-lg sm:text-xl font-black text-purple-light">+{totalXp}</p>
-                  <p className="text-[10px] text-text-muted">XP Ganho</p>
+                <div className="glass-card p-3 text-center rounded-sm">
+                  <p className="text-lg sm:text-xl font-black text-red">+{totalXp}</p>
+                  <p className="text-[10px] text-text-muted font-bold uppercase tracking-wider mt-1">XP Ganho</p>
                 </div>
-                <div className="glass-card p-3 text-center">
+                <div className="glass-card p-3 text-center rounded-sm">
                   <p className="text-lg sm:text-xl font-black text-green">🔥 3</p>
-                  <p className="text-[10px] text-text-muted">Dia Streak</p>
+                  <p className="text-[10px] text-text-muted font-bold uppercase tracking-wider mt-1">Dia Streak</p>
                 </div>
               </div>
 
@@ -198,7 +200,7 @@ export default function PlanoDeSubidaPage() {
                   <motion.div
                     key={mission.id}
                     layout
-                    className={`glass-card p-4 flex items-start gap-3 cursor-pointer transition-all ${
+                    className={`glass-card p-4 flex items-start gap-3 cursor-pointer transition-all rounded-sm hover:border-red/30 ${
                       mission.completed ? "opacity-60" : ""
                     }`}
                     onClick={() => toggleMission(mission.id)}
@@ -213,10 +215,10 @@ export default function PlanoDeSubidaPage() {
                         {mission.text}
                       </p>
                       <div className="flex items-center gap-2 mt-1">
-                        <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${config.bg} ${config.color}`}>
+                        <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-sm border uppercase tracking-wider ${config.bg} ${config.color}`}>
                           {config.label}
                         </span>
-                        <span className="text-[10px] text-gold font-bold">+{mission.xp} XP</span>
+                        <span className="text-[10px] text-red font-bold">+{mission.xp} XP</span>
                       </div>
                     </div>
                   </motion.div>
@@ -234,14 +236,14 @@ export default function PlanoDeSubidaPage() {
               className="space-y-4"
             >
               {/* Weekly weaknesses */}
-              <div className="glass-card p-5">
-                <h2 className="text-sm font-bold flex items-center gap-2 mb-4">
+              <div className="glass-card p-5 rounded-sm">
+                <h2 className="text-sm font-black uppercase tracking-wider flex items-center gap-2 mb-4">
                   <Flame className="w-4 h-4 text-red" /> Pontos a Melhorar
-                  <span className="text-[9px] bg-card text-text-muted px-2 py-0.5 rounded-full ml-auto">Últimas 20 partidas</span>
+                  <span className="text-[9px] bg-card text-text-muted px-2 py-0.5 rounded-sm ml-auto">Últimas 20 partidas</span>
                 </h2>
                 <div className="space-y-3">
                   {DEMO_DIAGNOSIS.weaknesses.map((w) => (
-                    <div key={w.id} className={`p-3 rounded-xl border ${severityColor[w.severity]}`}>
+                    <div key={w.id} className={`p-3 rounded-sm border ${severityColor[w.severity]}`}>
                       <p className="text-sm font-bold mb-0.5">{w.title}</p>
                       <p className="text-xs text-text-secondary">{w.description}</p>
                     </div>
@@ -250,8 +252,8 @@ export default function PlanoDeSubidaPage() {
               </div>
 
               {/* Strengths */}
-              <div className="glass-card p-5">
-                <h2 className="text-sm font-bold flex items-center gap-2 mb-3">
+              <div className="glass-card p-5 rounded-sm mt-4">
+                <h2 className="text-sm font-black uppercase tracking-wider flex items-center gap-2 mb-3">
                   <Star className="w-4 h-4 text-green" /> Seus Pontos Fortes
                 </h2>
                 <ul className="space-y-2">
@@ -274,33 +276,33 @@ export default function PlanoDeSubidaPage() {
               exit={{ opacity: 0, y: -10 }}
               className="space-y-4"
             >
-              <div className="glass-card p-5 sm:p-6 border-gold/20">
+              <div className="glass-card p-5 sm:p-6 border-red/20 rounded-sm">
                 <div className="text-center mb-6">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold/20 to-purple/20 flex items-center justify-center mx-auto mb-3">
-                    <Shield className="w-8 h-8 text-gold" />
+                  <div className="w-16 h-16 rounded-sm bg-gradient-to-br from-red/20 to-card flex items-center justify-center mx-auto mb-3 border border-red/30">
+                    <Shield className="w-8 h-8 text-red" />
                   </div>
-                  <h2 className="text-lg font-black">Prep Mode</h2>
+                  <h2 className="text-lg font-black uppercase tracking-wider">Prep Mode</h2>
                   <p className="text-xs text-text-muted mt-1">Revise antes de iniciar sua próxima partida</p>
                 </div>
 
                 <div className="space-y-4">
                   {/* Today's missions reminder */}
-                  <div className="bg-card border border-border rounded-xl p-4">
-                    <p className="text-[10px] text-text-muted uppercase tracking-wider mb-2">🎯 Suas missões de hoje</p>
+                  <div className="bg-card border border-border rounded-sm p-4">
+                    <p className="text-[10px] text-text-muted uppercase tracking-wider mb-2 font-black">🎯 Suas missões de hoje</p>
                     {missions.filter((m) => !m.completed).slice(0, 3).map((m) => (
-                      <p key={m.id} className="text-xs text-text-secondary flex items-center gap-2 mb-1">
-                        <ChevronRight className="w-3 h-3 text-gold" /> {m.text}
+                      <p key={m.id} className="text-xs text-text-secondary flex items-center gap-2 mb-1 font-medium">
+                        <ChevronRight className="w-3 h-3 text-red" /> {m.text}
                       </p>
                     ))}
                   </div>
 
                   {/* Last mistakes */}
-                  <div className="bg-card border border-border rounded-xl p-4">
-                    <p className="text-[10px] text-text-muted uppercase tracking-wider mb-2">⚠️ Lembre-se de evitar</p>
-                    <p className="text-xs text-text-secondary flex items-center gap-2 mb-1">
+                  <div className="bg-card border border-border rounded-sm p-4">
+                    <p className="text-[10px] text-text-muted uppercase tracking-wider mb-2 font-black">⚠️ Lembre-se de evitar</p>
+                    <p className="text-xs text-text-secondary flex items-center gap-2 mb-1 font-medium">
                       <ChevronRight className="w-3 h-3 text-red" /> Morrer antes dos 14 min (sua maior fraqueza)
                     </p>
-                    <p className="text-xs text-text-secondary flex items-center gap-2 mb-1">
+                    <p className="text-xs text-text-secondary flex items-center gap-2 mb-1 font-medium">
                       <ChevronRight className="w-3 h-3 text-red" /> Farmar mais após laning phase (side lanes)
                     </p>
                     <p className="text-xs text-text-secondary flex items-center gap-2">
@@ -309,9 +311,9 @@ export default function PlanoDeSubidaPage() {
                   </div>
 
                   {/* Quick tip */}
-                  <div className="bg-gold/5 border border-gold/20 rounded-xl p-4">
-                    <p className="text-[10px] text-gold uppercase tracking-wider mb-1">💡 Dica do Coach</p>
-                    <p className="text-xs text-text-secondary">
+                  <div className="bg-red/5 border border-red/20 rounded-sm p-4">
+                    <p className="text-[10px] text-red uppercase tracking-wider mb-1 font-black">💡 Dica do Coach</p>
+                    <p className="text-xs text-text-secondary font-medium">
                       Antes de cada trade, verifique o mapa. Se 2+ inimigos estiverem faltando,
                       não force trades — jogue safe e farme. Isso sozinho reduz 50% das mortes em lane.
                     </p>
@@ -320,7 +322,7 @@ export default function PlanoDeSubidaPage() {
 
                 <Link
                   href="/dashboard"
-                  className="btn-primary w-full justify-center mt-6 text-sm"
+                  className="btn-primary w-full justify-center mt-6 text-sm uppercase tracking-wider font-black rounded-sm"
                 >
                   <Swords className="w-4 h-4" /> Estou Pronto — Ir para Dashboard
                 </Link>

@@ -23,7 +23,7 @@ export default function ChampionDetailPage({
       <div className="min-h-screen bg-background bg-grid flex items-center justify-center">
         <div className="text-center">
           <p className="text-xl font-bold mb-2">Campeão não encontrado</p>
-          <Link href="/champions" className="text-gold text-sm hover:underline">
+          <Link href="/champions" className="text-red text-sm hover:underline font-bold uppercase tracking-wider">
             ← Voltar para Tier List
           </Link>
         </div>
@@ -54,15 +54,15 @@ export default function ChampionDetailPage({
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="glass-card p-5 sm:p-6"
+          className="glass-card p-5 sm:p-6 rounded-sm border-border hover:border-red/20 transition-colors"
         >
           <div className="flex items-center gap-4 sm:gap-6">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-card border border-border flex-shrink-0">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-sm overflow-hidden bg-card border border-border flex-shrink-0">
               <Image src={champion.imageUrl} alt={champion.name} width={80} height={80} className="w-full h-full object-cover" unoptimized />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-3 mb-1">
-                <h1 className="text-xl sm:text-2xl font-black">{champion.name}</h1>
+                <h1 className="text-xl sm:text-2xl font-black uppercase tracking-wider">{champion.name}</h1>
                 <span className={`text-xs font-bold px-2 py-0.5 rounded border ${getTierColor(champion.tier)}`}>
                   {champion.tier}
                 </span>
@@ -94,9 +94,9 @@ export default function ChampionDetailPage({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="glass-card p-5"
+            className="glass-card p-5 rounded-sm"
           >
-            <h2 className="text-sm font-bold flex items-center gap-2 mb-4">
+            <h2 className="text-sm font-bold flex items-center gap-2 mb-4 uppercase tracking-wider">
               <Crown className="w-4 h-4 text-gold" /> Build Popular
             </h2>
 
@@ -105,7 +105,7 @@ export default function ChampionDetailPage({
                 <p className="text-[10px] text-text-muted uppercase tracking-wider mb-2">Itens</p>
                 <div className="flex flex-wrap gap-1.5">
                   {build.items.map((item, i) => (
-                    <span key={i} className="text-[11px] bg-card border border-border rounded-lg px-2.5 py-1.5 font-medium">
+                    <span key={i} className="text-[11px] bg-card border border-border rounded-sm px-2.5 py-1.5 font-bold uppercase tracking-wider">
                       {i > 0 && <span className="text-text-muted mr-1">→</span>}{item}
                     </span>
                   ))}
@@ -114,11 +114,11 @@ export default function ChampionDetailPage({
 
               <div>
                 <p className="text-[10px] text-text-muted uppercase tracking-wider mb-2">Runas</p>
-                <div className="bg-card border border-border rounded-xl p-3">
-                  <p className="text-xs font-bold text-gold mb-1">{build.runes.primary}</p>
+                <div className="bg-card border border-border rounded-sm p-3">
+                  <p className="text-xs font-bold text-gold mb-1 uppercase tracking-wider">{build.runes.primary}</p>
                   <div className="flex flex-wrap gap-1">
                     {build.runes.keystones.map((k, i) => (
-                      <span key={i} className="text-[10px] bg-[var(--bg-primary)] rounded px-2 py-0.5">
+                      <span key={i} className="text-[10px] bg-secondary rounded-sm px-2 py-0.5 border border-border font-bold">
                         {k}
                       </span>
                     ))}
@@ -148,17 +148,17 @@ export default function ChampionDetailPage({
             className="space-y-4 sm:space-y-6"
           >
             {altBuild && (
-              <div className="glass-card p-5">
-                <h2 className="text-sm font-bold flex items-center gap-2 mb-3">
-                  <Swords className="w-4 h-4 text-purple-light" /> Build Alternativa
-                  <span className="text-[9px] bg-purple/20 text-purple-light px-2 py-0.5 rounded-full font-bold uppercase ml-auto">PRO</span>
+              <div className="glass-card p-5 rounded-sm">
+                <h2 className="text-sm font-bold flex items-center gap-2 mb-3 uppercase tracking-wider">
+                  <Swords className="w-4 h-4 text-red" /> Build Alternativa
+                  <span className="text-[9px] bg-red/20 text-red border border-red/30 px-2 py-0.5 rounded-sm font-black ml-auto">PRO</span>
                 </h2>
                 <div className="space-y-3">
                   <div>
                     <p className="text-[10px] text-text-muted uppercase tracking-wider mb-1.5">Itens</p>
                     <div className="flex flex-wrap gap-1.5">
                       {altBuild.items.map((item, i) => (
-                        <span key={i} className="text-[10px] bg-card border border-border rounded-lg px-2 py-1 font-medium">
+                        <span key={i} className="text-[10px] bg-card border border-border rounded-sm px-2 py-1 font-bold uppercase tracking-wider">
                           {item}
                         </span>
                       ))}
@@ -171,23 +171,23 @@ export default function ChampionDetailPage({
               </div>
             )}
 
-            <div className="glass-card p-5">
-              <h2 className="text-sm font-bold flex items-center gap-2 mb-3">
+            <div className="glass-card p-5 rounded-sm">
+              <h2 className="text-sm font-bold flex items-center gap-2 mb-3 uppercase tracking-wider">
                 <AlertTriangle className="w-4 h-4 text-red" /> Counters
               </h2>
               <div className="flex flex-wrap gap-2">
                 {champion.counters.map((c) => (
-                  <span key={c} className="text-xs bg-red/10 text-red border border-red/20 rounded-lg px-3 py-1.5 font-semibold">
+                  <span key={c} className="text-xs bg-red/10 text-red border border-red/20 rounded-sm px-3 py-1.5 font-bold uppercase tracking-wider">
                     {c}
                   </span>
                 ))}
               </div>
-              <h3 className="text-sm font-bold flex items-center gap-2 mt-4 mb-2">
+              <h3 className="text-sm font-bold flex items-center gap-2 mt-4 mb-2 uppercase tracking-wider">
                 <Star className="w-4 h-4 text-green" /> Sinergias
               </h3>
               <div className="flex flex-wrap gap-2">
                 {champion.synergies.map((s) => (
-                  <span key={s} className="text-xs bg-green/10 text-green border border-green/20 rounded-lg px-3 py-1.5 font-semibold">
+                  <span key={s} className="text-xs bg-green/10 text-green border border-green/20 rounded-sm px-3 py-1.5 font-bold uppercase tracking-wider">
                     {s}
                   </span>
                 ))}
@@ -202,10 +202,10 @@ export default function ChampionDetailPage({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="glass-card p-5"
+            className="glass-card p-5 rounded-sm"
           >
-            <h2 className="text-sm font-bold flex items-center gap-2 mb-4">
-              <Map className="w-4 h-4 text-green" /> Jungle Pathing
+            <h2 className="text-sm font-bold flex items-center gap-2 mb-4 uppercase tracking-wider">
+              <Map className="w-4 h-4 text-gold" /> Jungle Pathing
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -213,7 +213,7 @@ export default function ChampionDetailPage({
                 <div className="flex flex-wrap gap-1.5 items-center">
                   {champion.junglePath.route.map((camp, i) => (
                     <span key={i} className="flex items-center gap-1">
-                      <span className="text-xs bg-card border border-border rounded-lg px-2.5 py-1.5 font-semibold">
+                      <span className="text-xs bg-card border border-border rounded-sm px-2.5 py-1.5 font-bold uppercase tracking-wider">
                         {camp}
                       </span>
                       {i < champion.junglePath!.route.length - 1 && (
@@ -246,10 +246,10 @@ export default function ChampionDetailPage({
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.25 }}
-          className="glass-card p-5"
+          className="glass-card p-5 rounded-sm"
         >
-          <h2 className="text-sm font-bold flex items-center gap-2 mb-3">
-            <Lightbulb className="w-4 h-4 text-gold" /> Dicas para Low Elo
+          <h2 className="text-sm font-bold flex items-center gap-2 mb-3 uppercase tracking-wider">
+            <Lightbulb className="w-4 h-4 text-red" /> Dicas para Low Elo
           </h2>
           <ul className="space-y-2">
             {champion.tips.map((tip, i) => (
